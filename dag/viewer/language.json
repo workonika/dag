@@ -1,0 +1,30 @@
+{
+  "en": {
+    "title": "Component DAG",
+    "search": "Search...",
+    "focus": "Focus selected",
+    "reset": "Reset",
+    "unpin": "Unpin",
+    "relayout": "Relayout",
+    "png": "PNG",
+    "breadcrumb": "Breadcrumb",
+    "component": "Component",
+    "deps": "Deps",
+    "snippet": "Snippet",
+    "clickNode": "(click a node)"
+  },
+  "ru": {
+    "title": "Граф компонентов",
+    "search": "Поиск...",
+    "focus": "Сфокусировать",
+    "reset": "Сбросить",
+    "unpin": "Открепить",
+    "relayout": "Переложить",
+    "png": "PNG",
+    "breadcrumb": "Путь",
+    "component": "Компонент",
+    "deps": "Зависимости",
+    "snippet": "Фрагмент",
+    "clickNode": "(кликните на узел)"
+  }
+}

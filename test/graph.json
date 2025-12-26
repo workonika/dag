@@ -1,0 +1,7 @@
+{
+  "nodes": {
+    "App": { "id": "App", "deps": ["Header", "Footer"], "filePath": "src/App.tsx" },
+    "Header": { "id": "Header", "deps": [], "filePath": "src/Header.tsx" },
+    "Footer": { "id": "Footer", "deps": [], "filePath": "src/Footer.tsx" }
+  }
+}

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>React Component DAG Viewer</title>
+
+<style>
+  html, body {
+    margin: 0; padding: 0;
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: #111;
+    color: #eee;
+    font-family: system-ui, sans-serif;
+  }
+
+  #cy {
+    position: absolute;
+    left: 320px; right: 0; top: 0; bottom: 0;
+    background: #111;
+  }
+
+  #sidebar {
+    position: absolute;
+    width: 320px;
+    top: 0; bottom: 0; left: 0;
+    background: #191919;
+    border-right: 1px solid #333;
+    padding: 10px;
+    overflow-y: auto;
+    box-sizing: border-box;
+  }
+
+  input {
+    width: 100%; padding: 6px;
+    margin-bottom: 8px;
+    background: #222; color: #eee;
+    border: 1px solid #444;
+    border-radius: 4px;
+  }
+
+  button {
+    padding: 4px 10px;
+    margin: 2px;
+    background: #333;
+    border: 1px solid #555;
+    border-radius: 4px;
+    color: #eee;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background: #444;
+  }
+
+  #node-info, #deps-info, #breadcrumb, #snippet {
+    white-space: pre-wrap;
+    background: #141414;
+    border: 1px solid #333;
+    padding: 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    margin-bottom: 8px;
+  }
+</style>
+</head>
+
+<body>
+
+<div id="sidebar">
+  <h2 id="title">Component DAG</h2>
+
+  <select id="lang">
+    <option value="en">EN</option>
+    <option value="ru">RU</option>
+  </select>
+
+  <input id="search" type="text" placeholder="Search..." />
+
+  <button id="btn-focus">Focus selected</button>
+  <button id="btn-reset">Reset</button>
+  <button id="btn-unpin">Unpin</button>
+  <button id="btn-relayout">Relayout</button>
+  <button id="btn-png">PNG</button>
+
+  <h3 id="lbl-breadcrumb">Breadcrumb</h3>
+  <div id="breadcrumb">(click a node)</div>
+
+  <h3 id="lbl-component">Component</h3>
+  <div id="node-info"></div>
+
+  <h3 id="lbl-deps">Deps</h3>
+  <div id="deps-info"></div>
+
+  <h3 id="lbl-snippet">Snippet</h3>
+  <div id="snippet"></div>
+</div>
+
+<div id="cy"></div>
+
+<script>
+  // graph is injected dynamically by CLI
+  window.__GRAPH_DATA__ = window.__GRAPH_DATA__ || { nodes: {} };
+</script>
+
+<!-- Cytoscape -->
+<script src="https://unpkg.com/cytoscape@3.28.1/dist/cytoscape.min.js"></script>
+
+<script src="./i18n.js"></script>
+<script src="./utils.js"></script>
+<script src="./layout.js"></script>
+<script src="./interactions.js"></script>
+<script src="./search.js"></script>
+<script src="./exporter.js"></script>
+<script src="./main.js"></script>
+
+</body>
+</html>
